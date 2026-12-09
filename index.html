@@ -1,0 +1,4135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER MOTO // GARAGE — 360° Custom Fitment &amp; Admin Studio</title>
+  <!-- Google Fonts: Inter (400-800) & Noto Sans Thai (400-700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (Minimalist Editorial Garage)
+       ========================================================================== */
+    :root {
+      --bg: #FFFFFF;
+      --studio: #F4F4F5;
+      --card: #FAFAFA;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+
+      --text: #111111;
+      --text-muted: #52525B;
+      --text-subtle: #71717A;
+
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --amber-border: #FCD34D;
+
+      --green-bg: #ECFDF5;
+      --green-text: #047857;
+      --green-border: #A7F3D0;
+
+      --red-bg: #FEF2F2;
+      --red-text: #B91C1C;
+      --red-border: #FECACA;
+
+      --blue-bg: #EFF6FF;
+      --blue-text: #1D4ED8;
+      --blue-border: #BFDBFE;
+
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-pill: 9999px;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-h: 60px;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. TOP NAVIGATION BAR (Sticky 60px, Backdrop Blur)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: var(--studio);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-admin {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-admin:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-admin .badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 1px 7px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .btn-bag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-bag:hover {
+      border-color: var(--text);
+      background: var(--card);
+    }
+
+    .btn-bag .badge {
+      background: var(--text);
+      color: #FFFFFF;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       3. SPLIT HERO LAYOUT (60% Stage / 40% Sidebar)
+       ========================================================================== */
+    .split-layout {
+      display: flex;
+      align-items: flex-start;
+      min-height: calc(100vh - var(--nav-h));
+    }
+
+    /* LEFT: STAGE PANEL (60%) */
+    .stage-panel {
+      width: 60%;
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4F4F5 62%, #E8E8EC 100%);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 24px 12px;
+      overflow-y: auto;
+      gap: 10px;
+    }
+
+    .stage-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-build {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill-mode {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .pill-mode.pending {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+      cursor: pointer;
+    }
+
+    .pill-mode.pending:hover {
+      filter: brightness(0.96);
+    }
+
+    .pill-mode.ai-active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    /* Segmented Toggle */
+    .segmented-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 3px;
+      border-radius: var(--r-pill);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .seg-btn.active {
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Stage Viewport */
+    .stage-viewport {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      gap: 14px;
+    }
+
+    .carousel-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 18px;
+      transition: all 0.2s var(--ease);
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      z-index: 5;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+      transform: scale(1.06);
+    }
+
+    .bike-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      height: 100%;
+      max-height: 540px;
+      max-width: 100%;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: #E4E4E7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: var(--shadow-md);
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .bike-frame.grabbing {
+      cursor: grabbing;
+    }
+
+    .bike-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease);
+    }
+
+    /* Top-right angle badge */
+    .angle-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 6;
+      background: rgba(17, 17, 17, 0.78);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      pointer-events: none;
+    }
+
+    /* Floating Pending Banner */
+    .pending-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 8;
+      background: rgba(254, 243, 199, 0.96);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      padding: 9px 14px;
+      border-radius: var(--r-md);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s var(--ease);
+    }
+
+    .pending-banner.show {
+      display: flex;
+    }
+
+    .pending-banner:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Glassmorphic AI Loading Overlay */
+    .ai-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .ai-overlay.show {
+      display: flex;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #111111, transparent);
+      box-shadow: 0 0 14px rgba(17, 17, 17, 0.55);
+      animation: scanMove 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0% { top: 4%; opacity: 0.4; }
+      50% { top: 94%; opacity: 1; }
+      100% { top: 4%; opacity: 0.4; }
+    }
+
+    .ai-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border-strong);
+      border-top-color: var(--text);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .ai-status-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ai-status-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 260px;
+    }
+
+    .ai-progress-wrap {
+      width: 100%;
+      max-width: 220px;
+      height: 6px;
+      background: var(--border);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+      display: none;
+    }
+
+    .ai-progress-wrap.show {
+      display: block;
+    }
+
+    .ai-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--text);
+      border-radius: var(--r-pill);
+      transition: width 0.3s var(--ease);
+    }
+
+    /* Pulsing Hotspots */
+    .hotspot {
+      position: absolute;
+      z-index: 7;
+      transform: translate(-50%, -50%);
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .hotspot-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid #111111;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .hotspot-pulse {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.5); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .hotspot:hover .hotspot-dot,
+    .hotspot.active .hotspot-dot {
+      transform: scale(1.25);
+      background: #111111;
+      border-color: #FFFFFF;
+    }
+
+    .hotspot-tooltip {
+      position: absolute;
+      left: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%) scale(0.95);
+      background: rgba(17, 17, 17, 0.92);
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      font-size: 11.5px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s var(--ease);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hotspot.tooltip-left .hotspot-tooltip {
+      left: auto;
+      right: calc(100% + 8px);
+    }
+
+    .hotspot:hover .hotspot-tooltip,
+    .hotspot.active .hotspot-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .hotspot-tooltip strong {
+      display: block;
+      font-weight: 700;
+    }
+
+    .hotspot-tooltip span {
+      font-size: 10.5px;
+      color: #D4D4D8;
+    }
+
+    /* Build Summary Bar (Outside below frame) */
+    .build-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 auto;
+      max-width: 100%;
+    }
+
+    .summary-label {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--studio);
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+    }
+
+    /* 360° Turntable Control Dock */
+    .turntable-dock {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dock-left, .dock-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-360-gen {
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-360-gen:hover {
+      opacity: 0.9;
+    }
+
+    .btn-360-gen.ready {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .btn-dock-ctrl {
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-dock-ctrl:hover:not(:disabled) {
+      border-color: var(--text);
+      background: var(--studio);
+    }
+
+    .btn-dock-ctrl.spinning {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .btn-dock-ctrl:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .dock-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .angle-dir-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .angle-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .angle-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      transition: all 0.18s var(--ease);
+    }
+
+    .angle-pill.has-frame {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .angle-pill.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    /* Stage Bottom Bar */
+    .stage-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .thumb-item {
+      width: 40px;
+      height: 52px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: all 0.2s var(--ease);
+      background: var(--border);
+    }
+
+    .thumb-item:hover {
+      opacity: 0.9;
+    }
+
+    .thumb-item.active {
+      border-color: var(--text);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stage-hints-credit {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .drag-hint {
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    .dev-credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-strong);
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+    }
+
+    /* ==========================================================================
+       4. RIGHT: SHOPPABLE SIDEBAR (40%)
+       ========================================================================== */
+    .sidebar-panel {
+      width: 40%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - var(--nav-h));
+    }
+
+    .sidebar-content {
+      padding: 24px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .sidebar-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .build-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .btn-reset-build {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red-text);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      display: none;
+    }
+
+    .btn-reset-build.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .build-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+
+    .build-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .sidebar-dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      background: var(--studio);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--r-sm);
+    }
+
+    .guide-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .guide-box strong {
+      color: var(--text);
+    }
+
+    /* Part Cards */
+    .part-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .part-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px;
+      transition: all 0.22s var(--ease);
+    }
+
+    .part-card.highlighted {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+      background: #FFFFFF;
+    }
+
+    .part-card.pending-change {
+      border-color: var(--amber-border);
+      background: #FFFDF5;
+    }
+
+    .part-card-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .part-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--r-sm);
+      object-fit: cover;
+      background: var(--studio);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .part-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .part-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .cat-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .status-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--r-pill);
+      background: var(--studio);
+      color: var(--text-muted);
+    }
+
+    .status-tag.pending {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-tag.custom {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+
+    .part-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .part-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      gap: 8px;
+    }
+
+    .part-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .part-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn-quick-add {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 18px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-quick-add:hover {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    /* Customization Controls inside Card */
+    .part-controls {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .swap-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .swap-chip {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      transition: all 0.18s var(--ease);
+    }
+
+    .swap-chip:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .swap-chip.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .swap-chip.add-custom-chip {
+      border-style: dashed;
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+      background: var(--blue-bg);
+      font-weight: 600;
+    }
+
+    .swap-chip.add-custom-chip:hover {
+      border-color: var(--blue-text);
+    }
+
+    .finish-spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      padding: 2px;
+      transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
+      position: relative;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .swatch-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .spec-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .spec-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      transition: all 0.18s var(--ease);
+    }
+
+    .spec-pill.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    /* Sticky Footer in Sidebar */
+    .sidebar-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 14px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .selected-kit-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .selected-kit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .selected-kit-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .mini-pill.changed {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .btn-tryon-main {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--r-pill);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-tryon-main:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-tryon-main.synced {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-tryon-main.synced:hover {
+      border-color: var(--text);
+      background: var(--card);
+    }
+
+    .change-count-badge {
+      background: var(--amber-border);
+      color: #111111;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: var(--r-pill);
+    }
+
+    .bundle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bundle-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bundle-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-text);
+    }
+
+    .bundle-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-strike {
+      font-size: 12px;
+      color: var(--text-subtle);
+      text-decoration: line-through;
+    }
+
+    .price-final {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-add-bundle {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: var(--r-pill);
+      background: #18181B;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-add-bundle:hover {
+      background: #000000;
+    }
+
+    .footer-dev-line {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-subtle);
+      padding-top: 2px;
+    }
+
+    /* ==========================================================================
+       5. ADMIN STUDIO CMS MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17, 17, 17, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 90vh;
+      background: var(--bg);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .admin-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+    }
+
+    .admin-title-wrap h2 {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-tool:hover {
+      border-color: var(--text);
+    }
+
+    .btn-tool.danger {
+      color: var(--red-text);
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+
+    .btn-close-modal {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-close-modal:hover {
+      background: var(--text);
+      color: #FFFFFF;
+    }
+
+    .admin-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      background: var(--bg);
+    }
+
+    .admin-tab {
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+
+    .admin-tab:hover {
+      background: var(--studio);
+      color: var(--text);
+    }
+
+    .admin-tab.active {
+      background: var(--text);
+      color: #FFFFFF;
+    }
+
+    .admin-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+
+    .admin-parts-grid {
+      display: grid;
+      grid-template-columns: 415px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .admin-form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--text);
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 12px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--text);
+      background: var(--studio);
+    }
+
+    .dropzone-preview {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .dropzone-preview.show {
+      display: block;
+    }
+
+    .dropzone-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .spec-check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-check-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    .spec-check-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-primary-full {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--r-pill);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      padding: 10px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Admin Right List */
+    .admin-list-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .admin-search {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .admin-search:focus {
+      border-color: var(--text);
+    }
+
+    .admin-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .admin-item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-item-head {
+      display: flex;
+      gap: 10px;
+    }
+
+    .admin-item-img {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--r-sm);
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--studio);
+      flex-shrink: 0;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-xs {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+    }
+
+    .btn-xs.primary {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .btn-xs.danger {
+      color: var(--red-text);
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+
+    /* Bikes Admin Grid */
+    .bikes-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .bike-admin-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bike-pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .bike-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bike-slot-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--studio);
+    }
+
+    /* ==========================================================================
+       6. SLIDE-OVER SHOPPING BAG DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(17, 17, 17, 0.45);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 75;
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform 0.32s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .bag-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bag-header h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .bag-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bag-empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .bag-item {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bag-item-img {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--r-sm);
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .bag-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bag-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .bag-footer {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bag-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .bag-summary-row.total {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .checkout-success {
+      text-align: center;
+      padding: 36px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 2px solid var(--green-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    /* ==========================================================================
+       7. TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 90;
+      background: rgba(17, 17, 17, 0.94);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s var(--ease);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE DESIGN (@media max-width: 980px)
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .topbar {
+        padding: 0 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .split-layout {
+        flex-direction: column;
+      }
+      .stage-panel {
+        width: 100%;
+        position: relative;
+        top: 0;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 14px 16px;
+      }
+      .bike-frame {
+        max-height: 440px;
+        width: 100%;
+      }
+      .drag-hint {
+        display: none;
+      }
+      .stage-hints-credit {
+        align-items: flex-start;
+      }
+      .sidebar-panel {
+        width: 100%;
+        min-height: auto;
+      }
+      .sidebar-content {
+        padding: 18px 14px;
+      }
+      .sidebar-footer {
+        padding: 12px 14px;
+      }
+      .modal-backdrop {
+        padding: 0;
+      }
+      .admin-modal {
+        max-height: 100vh;
+        height: 100vh;
+        border-radius: 0;
+      }
+      .admin-parts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="brand" id="brandHomeBtn" title="ATELIER MOTO // GARAGE">
+      <span class="brand-dot"></span>
+      <span>ATELIER MOTO // GARAGE</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-link active" data-nav="new">New Builds</button>
+      <button class="nav-link" data-nav="sport">Sport / Naked</button>
+      <button class="nav-link" data-nav="classic">Classic / Cafe</button>
+      <button class="nav-link" data-nav="archive">Archive</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-admin" id="openAdminBtn">
+        <span>ระบบหลังบ้าน · เพิ่มอะไหล่</span>
+        <span class="badge tabular" id="catalogCountBadge">12</span>
+      </button>
+      <button class="btn-bag" id="openBagBtn" aria-label="Shopping Bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Bag</span>
+        <span class="badge tabular" id="bagCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SPLIT HERO LAYOUT
+       ======================================================================== -->
+  <main class="split-layout">
+
+    <!-- LEFT: STAGE PANEL (60%) -->
+    <section class="stage-panel" aria-label="360 Motorcycle Stage">
+      <!-- Top Stage Bar -->
+      <div class="stage-top-bar">
+        <div class="stage-meta-left">
+          <span class="pill-build tabular" id="stageBuildBadge">01 / 04 · BUILD 01</span>
+          <button class="pill-mode" id="stageModeBadge">ANGLE LOCKED · มุมรถเดิม</button>
+        </div>
+        <div class="segmented-toggle" role="group" aria-label="Bike Style">
+          <button class="seg-btn" id="btnStyleSport" data-style="sport">สปอร์ต / เนคเก็ต</button>
+          <button class="seg-btn active" id="btnStyleClassic" data-style="classic">คลาสสิก / คาเฟ่</button>
+        </div>
+      </div>
+
+      <!-- Stage Viewport -->
+      <div class="stage-viewport">
+        <button class="carousel-arrow" id="prevBuildBtn" title="Build ก่อนหน้า (←)" aria-label="Previous Build">‹</button>
+
+        <div class="bike-frame" id="bikeFrame">
+          <img id="stageBikeImg" class="bike-img" src="" alt="Custom Motorcycle Build" />
+
+          <!-- Angle Badge -->
+          <div class="angle-badge tabular" id="angleBadge">0° · กดสร้าง 360° ด้านล่าง</div>
+
+          <!-- Floating Pending Banner -->
+          <div class="pending-banner" id="pendingBanner">
+            <span id="pendingBannerText">✨ เลือกเปลี่ยน 1 ชิ้นแล้ว · กดเพื่อลองติดตั้งบนรถ</span>
+          </div>
+
+          <!-- 3 Pulsing Hotspots -->
+          <div class="hotspot" id="hs-cockpit" data-cat="cockpit" style="left: 38%; top: 32%;">
+            <span class="hotspot-pulse"></span>
+            <span class="hotspot-dot"></span>
+            <div class="hotspot-tooltip">
+              <strong id="hs-cockpit-name">แฮนด์และกระจก</strong>
+              <span id="hs-cockpit-price" class="tabular">฿0</span>
+            </div>
+          </div>
+
+          <div class="hotspot tooltip-left" id="hs-exhaust" data-cat="exhaust" style="left: 64%; top: 68%;">
+            <span class="hotspot-pulse"></span>
+            <span class="hotspot-dot"></span>
+            <div class="hotspot-tooltip">
+              <strong id="hs-exhaust-name">ท่อไอเสียแต่ง</strong>
+              <span id="hs-exhaust-price" class="tabular">฿0</span>
+            </div>
+          </div>
+
+          <div class="hotspot" id="hs-wheels" data-cat="wheels" style="left: 34%; top: 78%;">
+            <span class="hotspot-pulse"></span>
+            <span class="hotspot-dot"></span>
+            <div class="hotspot-tooltip">
+              <strong id="hs-wheels-name">ล้อและโช้คแต่ง</strong>
+              <span id="hs-wheels-price" class="tabular">฿0</span>
+            </div>
+          </div>
+
+          <!-- Glassmorphic AI Loading Overlay -->
+          <div class="ai-overlay" id="aiOverlay">
+            <div class="scan-line"></div>
+            <div class="ai-spinner"></div>
+            <div class="ai-status-title" id="aiStatusTitle">กำลังติดตั้งอะไหล่แต่งด้วย AI...</div>
+            <div class="ai-status-sub" id="aiStatusSub">ล็อกตัวถังรถและมุมกล้องเดิม 100%</div>
+            <div class="ai-progress-wrap" id="aiProgressWrap">
+              <div class="ai-progress-bar" id="aiProgressBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-arrow" id="nextBuildBtn" title="Build ถัดไป (→)" aria-label="Next Build">›</button>
+      </div>
+
+      <!-- Build Summary Bar (Outside image) -->
+      <div class="build-summary-bar" id="buildSummaryBar">
+        <span class="summary-label">กำลังติดตั้ง</span>
+        <span id="buildSummaryText">กำลังโหลดข้อมูลอะไหล่...</span>
+      </div>
+
+      <!-- 360° Turntable Control Dock -->
+      <div class="turntable-dock">
+        <div class="dock-top">
+          <div class="dock-left">
+            <div class="segmented-toggle">
+              <button class="seg-btn active tabular" id="btnMode4" data-angles="4">4 มุม (90°)</button>
+              <button class="seg-btn tabular" id="btnMode8" data-angles="8">8 มุม (45°)</button>
+            </div>
+            <button class="btn-360-gen" id="btnGen360">🔄 สร้างมุมมอง 360°</button>
+          </div>
+          <div class="dock-right">
+            <button class="btn-dock-ctrl" id="btnStepLeft" title="หมุนซ้าย">⟲</button>
+            <button class="btn-dock-ctrl" id="btnAutoSpin">▶ หมุนอัตโนมัติ</button>
+            <button class="btn-dock-ctrl" id="btnStepRight" title="หมุนขวา">⟳</button>
+          </div>
+        </div>
+        <div class="dock-bottom">
+          <span class="angle-dir-text tabular" id="angleDirText">🧭 มุมหลักด้านข้าง (0°)</span>
+          <div class="angle-pills tabular" id="anglePills"></div>
+        </div>
+      </div>
+
+      <!-- Stage Bottom Bar -->
+      <div class="stage-bottom-bar">
+        <div class="thumb-strip" id="thumbStrip"></div>
+        <div class="stage-hints-credit">
+          <span class="drag-hint">↔ คลิกลากบนภาพเพื่อหมุน 360° · ใช้ปุ่ม ← / → เพื่อเปลี่ยน Build</span>
+          <span class="dev-credit-pill">👨‍💻 ผู้พัฒนาระบบ: ครูวัชรปัญญา ชมราษี ชั้น ม.5/0 เลขที่ 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: SHOPPABLE SIDEBAR (40%) -->
+    <aside class="sidebar-panel" aria-label="Shoppable Parts Sidebar">
+      <div class="sidebar-content">
+        <!-- Header -->
+        <div>
+          <div class="sidebar-header-top">
+            <span class="build-eyebrow tabular" id="sidebarBuildEyebrow">BUILD 01 · CUSTOM SPEC</span>
+            <button class="btn-reset-build" id="btnResetBuild">↺ Reset Build</button>
+          </div>
+          <h1 class="build-title" id="sidebarBuildTitle">Cafe Racer Neo-Classic</h1>
+          <p class="build-desc" id="sidebarBuildDesc">สไตล์คลาสสิกผสมความดุดันของท่อแต่งไทเทเนียม แฮนด์จับโช้ค CNC และชุดล้อฟอร์จน้ำหนักเบา</p>
+          <div class="sidebar-dev-badge">
+            <span>🏍️</span>
+            <span>ผู้พัฒนาระบบ: ครูวัชรปัญญา ชมราษี ชั้น ม.5/0 เลขที่ 0</span>
+          </div>
+        </div>
+
+        <!-- Guide Box -->
+        <div class="guide-box">
+          <strong>วิธีใช้งาน Custom Fitment:</strong> เลือกเปลี่ยน <strong>ท่อไอเสีย · แฮนด์/กระจก · ล้อ/โช้ค</strong> และเลือกพื้นผิววัสดุได้ตามต้องการ จากนั้นกดปุ่ม <strong>"✨ ลองติดตั้งชุดนี้บนรถ"</strong> ด้านล่างเพื่อให้ AI จำลองภาพติดตั้งจริง หรือกด <strong>"🔄 สร้างมุมมอง 360°"</strong> เพื่อหมุนดูรอบคัน
+        </div>
+
+        <!-- 3 Part Cards Container -->
+        <div class="part-cards" id="partCardsContainer"></div>
+      </div>
+
+      <!-- Sticky Footer -->
+      <div class="sidebar-footer">
+        <div class="selected-kit-box">
+          <div class="selected-kit-top">
+            <span class="selected-kit-label">ชุดอะไหล่ที่เลือกไว้</span>
+            <div class="mini-pills" id="selectedMiniPills"></div>
+          </div>
+          <button class="btn-tryon-main" id="btnTryOnMain">
+            <span id="btnTryOnLabel">✓ ติดตั้งบนรถแล้ว · กดสร้างภาพใหม่</span>
+          </button>
+        </div>
+
+        <div class="bundle-row">
+          <div class="bundle-info">
+            <span class="bundle-tag">FULL CUSTOM KIT (-10% OFF)</span>
+            <div class="bundle-prices tabular">
+              <span class="price-strike" id="bundleRegularPrice">฿0</span>
+              <span class="price-final" id="bundleFinalPrice">฿0</span>
+            </div>
+          </div>
+          <button class="btn-add-bundle tabular" id="btnAddBundle">Add Full Custom Kit to Bag — ฿0</button>
+        </div>
+
+        <div class="footer-dev-line">
+          ผู้พัฒนาระบบ: ครูวัชรปัญญา ชมราษี ชั้น ม.5/0 เลขที่ 0 · ATELIER MOTO // GARAGE
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ========================================================================
+       ADMIN STUDIO CMS MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="adminModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="admin-modal">
+      <div class="admin-header">
+        <div class="admin-title-wrap">
+          <h2 id="adminModalTitle">🛠️ Admin Studio CMS — จัดการอะไหล่และรูปรถต้นแบบ</h2>
+          <div class="admin-sub">
+            พื้นที่จัดเก็บ LocalStorage: <strong class="tabular" id="storageUsageText">0 KB</strong> ·
+            ผู้พัฒนาระบบ: <strong>ครูวัชรปัญญา ชมราษี ชั้น ม.5/0 เลขที่ 0</strong>
+          </div>
+        </div>
+        <div class="admin-toolbar">
+          <button class="btn-tool" id="btnExportJson">⬇ Export JSON</button>
+          <button class="btn-tool" id="btnImportJson">⬆ Import JSON</button>
+          <input type="file" id="importJsonFile" accept="application/json" hidden />
+          <button class="btn-tool danger" id="btnResetCms">↺ รีเซ็ตเริ่มต้น</button>
+          <button class="btn-close-modal" id="closeAdminBtn" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button class="admin-tab active" data-tab="exhaust">🔥 ท่อไอเสีย (<span class="tabular" id="tabCount-exhaust">4</span>)</button>
+        <button class="admin-tab" data-tab="cockpit">🎛️ แฮนด์/กระจก (<span class="tabular" id="tabCount-cockpit">4</span>)</button>
+        <button class="admin-tab" data-tab="wheels">⚙️ ล้อ/โช้ค (<span class="tabular" id="tabCount-wheels">4</span>)</button>
+        <button class="admin-tab" data-tab="bikes">🏍️ รูปรถต้นแบบ (<span class="tabular" id="tabCount-bikes">4</span>)</button>
+      </div>
+
+      <div class="admin-body" id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER SHOPPING BAG DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="bagBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="bag-header">
+      <h3>🛒 ตะกร้าอะไหล่แต่ง (<span class="tabular" id="bagDrawerCount">0</span>)</h3>
+      <button class="btn-close-modal" id="closeBagBtn" aria-label="Close Bag">✕</button>
+    </div>
+    <div class="bag-body" id="bagBody"></div>
+    <div class="bag-footer" id="bagFooter">
+      <div class="bag-summary-row">
+        <span>ค่าจัดส่งด่วน (Express Garage Delivery)</span>
+        <span style="color: var(--green-text); font-weight: 700;">ฟรี</span>
+      </div>
+      <div class="bag-summary-row total">
+        <span>ยอดรวมสุทธิ</span>
+        <span class="tabular" id="bagTotalText">฿0</span>
+      </div>
+      <button class="btn-primary-full" id="btnCheckout">ดำเนินการสั่งซื้อ (Demo Checkout)</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT APPLICATION
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONSTANTS, FINISHES & SVG FALLBACK GENERATOR
+         ====================================================================== */
+      const STORAGE_KEY = 'atelier_moto_cms_v1';
+      const apiKey = ""; // เติม Gemini API Key หากต้องการใช้งานนอกสภาพแวดล้อม Canvas
+
+      const CATEGORIES = {
+        exhaust: {
+          key: 'exhaust',
+          code: 'EXHAUST',
+          th: 'ท่อไอเสียแต่ง',
+          addLabel: '+ เพิ่มรูปท่อแต่งเอง',
+          specs: ['Slip-On 51mm', 'Full System', 'Euro 5 Street', 'Track Only']
+        },
+        cockpit: {
+          key: 'cockpit',
+          code: 'COCKPIT',
+          th: 'แฮนด์และกระจก',
+          addLabel: '+ เพิ่มรูปแฮนด์-กระจกเอง',
+          specs: ['22mm Standard', '28.6mm Fatbar', 'Clip-On 50mm', 'Bar-End M8/M10']
+        },
+        wheels: {
+          key: 'wheels',
+          code: 'WHEELS',
+          th: 'ล้อและโช้ค',
+          addLabel: '+ เพิ่มรูปล้อ-โช้คเอง',
+          specs: ['17" Forged', '18" Spoked', '320mm Piggyback', 'USD 43mm Kit']
+        }
+      };
+
+      const FINISHES = [
+        { id: 'original', name: 'สีตามรูปต้นฉบับ', en: 'Original Finish', css: 'conic-gradient(from 0deg, #18181B, #A1A1AA, #D97706, #3F3F46, #18181B)' },
+        { id: 'matte-black', name: 'ดำด้านอะโนไดซ์', en: 'Matte Black Anodized', css: '#18181B' },
+        { id: 'titanium', name: 'ไทเทเนียมเงิน', en: 'Brushed Titanium', css: '#E4E4E7' },
+        { id: 'carbon', name: 'คาร์บอนกราไฟต์', en: 'Carbon Graphite', css: '#52525B' },
+        { id: 'gold', name: 'ทองอะโนไดซ์', en: 'Anodized Gold / Rainbow Titanium', css: '#D97706' }
+      ];
+
+      const ANGLE_LABELS = {
+        0: '🧭 มุมหลักด้านข้าง (0°)',
+        45: '🧭 มุมเฉียงหน้า (45°)',
+        90: '🧭 ด้านหน้ารถ (90°)',
+        135: '🧭 มุมเฉียงหลังขวา (135°)',
+        180: '🧭 ด้านหลัง/ฝั่งตรงข้าม (180°)',
+        225: '🧭 มุมเฉียงหลังซ้าย (225°)',
+        270: '🧭 ด้านท้ายรถ (270°)',
+        315: '🧭 มุมเฉียงหน้าซ้าย (315°)'
+      };
+
+      /**
+       * สร้าง SVG Placeholder คุณภาพสูงแบบ Inline กรณีโหลดรูปภายนอกไม่สำเร็จ
+       */
+      function makeFallbackSvg(title, subtitle, bg = '#F4F4F5', fg = '#111111') {
+        const safeTitle = String(title || 'ATELIER MOTO').replace(/[<>&"']/g, '');
+        const safeSub = String(subtitle || 'CUSTOM PART').replace(/[<>&"']/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <rect width="600" height="800" fill="${bg}"/>
+          <rect x="28" y="28" width="544" height="744" rx="20" fill="none" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="8 8"/>
+          <circle cx="300" cy="340" r="88" fill="#E4E4E7"/>
+          <path d="M245 355h110M265 320l20-25h30l20 25M260 355a20 20 0 1 0 0 .1M340 355a20 20 0 1 0 0 .1" stroke="${fg}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="300" y="485" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="${fg}">${safeTitle}</text>
+          <text x="300" y="520" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#71717A">${safeSub}</text>
+          <text x="300" y="730" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#71717A">ATELIER MOTO // GARAGE</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      /* ======================================================================
+         2. DEFAULT SEED DATA (12 Parts + 4 Editorial Builds)
+         ====================================================================== */
+      function getDefaultSeedData() {
+        return {
+          parts: {
+            exhaust: [
+              {
+                id: 'ex-akrapovic',
+                category: 'exhaust',
+                name: 'Akrapovič Titanium Slip-On Exhaust',
+                shortName: 'Akrapovič Ti',
+                price: 18900,
+                specs: ['Slip-On 51mm', 'Euro 5 Street', 'Track Only'],
+                aiDesc: 'Sleek hexagonal titanium slip-on motorcycle exhaust muffler with carbon fiber end cap and laser-etched logo',
+                image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'ex-scproject',
+                category: 'exhaust',
+                name: 'SC-Project Carbon Conic GP Exhaust',
+                shortName: 'SC-Project GP',
+                price: 16500,
+                specs: ['Slip-On 51mm', 'Track Only'],
+                aiDesc: 'Compact MotoGP-style matte carbon fiber conical exhaust canister with TIG-welded titanium link pipe',
+                image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'ex-yoshimura',
+                category: 'exhaust',
+                name: 'Yoshimura R-77 Stainless Full System',
+                shortName: 'Yoshimura R-77',
+                price: 24900,
+                specs: ['Full System', 'Euro 5 Street'],
+                aiDesc: 'Trapezoidal brushed stainless steel full-system racing exhaust with carbon bevel tip',
+                image: 'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'ex-megaphone',
+                category: 'exhaust',
+                name: 'Megaphone Classic Cafe Twin Pipes',
+                shortName: 'Megaphone Twin',
+                price: 12900,
+                specs: ['Slip-On 51mm', 'Full System'],
+                aiDesc: 'Vintage reverse-cone megaphone twin exhaust pipes in brushed stainless steel for cafe racer motorcycles',
+                image: 'https://images.unsplash.com/photo-1558980664-3a031cf67ea8?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              }
+            ],
+            cockpit: [
+              {
+                id: 'ck-barend',
+                category: 'cockpit',
+                name: 'CNC Bar-End Stealth Mirror & Clip-On Set',
+                shortName: 'CNC Clip-On',
+                price: 4890,
+                specs: ['Clip-On 50mm', 'Bar-End M8/M10'],
+                aiDesc: 'Low-profile CNC machined billet aluminum clip-on handlebars with minimalist round stealth bar-end mirrors',
+                image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'ck-brembo',
+                category: 'cockpit',
+                name: 'Brembo RCS19 Corsa Corta & Fatbar Kit',
+                shortName: 'Brembo RCS19',
+                price: 11500,
+                specs: ['28.6mm Fatbar', '22mm Standard'],
+                aiDesc: 'Tapered anodized fatbar handlebar with Brembo RCS19 radial brake master cylinder and smoked fluid reservoir',
+                image: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'ck-rizoma',
+                category: 'cockpit',
+                name: 'Rizoma Billet Low-Rise Handlebar Pack',
+                shortName: 'Rizoma Billet',
+                price: 7900,
+                specs: ['22mm Standard', '28.6mm Fatbar'],
+                aiDesc: 'Precision-milled Italian billet low-rise handlebar with aerodynamic stealth wing mirrors and knurled grips',
+                image: 'https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'ck-scrambler',
+                category: 'cockpit',
+                name: 'Retro Scrambler Braced Bar & Round Mirrors',
+                shortName: 'Scrambler Bar',
+                price: 5490,
+                specs: ['22mm Standard', 'Bar-End M8/M10'],
+                aiDesc: 'Classic high-rise scrambler handlebar with crossbar brace, vintage diamond grips and chrome round mirrors',
+                image: 'https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              }
+            ],
+            wheels: [
+              {
+                id: 'wh-ohlins',
+                category: 'wheels',
+                name: 'Öhlins Blackline Piggyback & Forged 17" Set',
+                shortName: 'Öhlins Blackline',
+                price: 38900,
+                specs: ['17" Forged', '320mm Piggyback'],
+                aiDesc: 'Öhlins Blackline rear twin piggyback shock absorbers paired with lightweight 17-inch multi-spoke forged wheels',
+                image: 'https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'wh-oz',
+                category: 'wheels',
+                name: 'OZ Racing Forged Aluminum 6-Spoke Wheels',
+                shortName: 'OZ Forged 6-Spoke',
+                price: 45900,
+                specs: ['17" Forged', 'USD 43mm Kit'],
+                aiDesc: 'OZ Racing Piega 6-spoke forged aluminum motorcycle wheels with floating wave brake rotors',
+                image: 'https://images.unsplash.com/photo-1558981033-0f0309284409?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'wh-yss',
+                category: 'wheels',
+                name: 'YSS G-Racing Sub-Tank & Spoked Classic Rim',
+                shortName: 'YSS + Spoked Rim',
+                price: 19500,
+                specs: ['18" Spoked', '320mm Piggyback'],
+                aiDesc: 'YSS G-Racing adjustable gas shocks with sub-tank and classic tubeless wire-spoked rims with vintage tires',
+                image: 'https://images.unsplash.com/photo-1558981001-1995369a39cd?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              },
+              {
+                id: 'wh-marchesini',
+                category: 'wheels',
+                name: 'Marchesini M7RS Matte Magnesium Wheel Kit',
+                shortName: 'Marchesini M7RS',
+                price: 52000,
+                specs: ['17" Forged', 'USD 43mm Kit'],
+                aiDesc: 'Marchesini M7RS Genesi 7-spoke forged magnesium racing wheels in satin finish with Brembo radial calipers',
+                image: 'https://images.unsplash.com/photo-1580310614729-ccd69652491d?auto=format&fit=crop&w=600&q=80',
+                backImage: '',
+                isCustom: false
+              }
+            ]
+          },
+          builds: [
+            {
+              id: 'build-01',
+              code: 'BUILD 01',
+              title: 'Cafe Racer Neo-Classic',
+              desc: 'ผสานเสน่ห์รถคลาสสิกเข้ากับท่อ Megaphone Twin แฮนด์จับโช้ค CNC และโช้ค Öhlins Blackline เพื่อสมรรถนะที่เฉียบคม',
+              classicImg: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85',
+              sportImg: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=85',
+              defaultParts: {
+                exhaust: { id: 'ex-megaphone', finish: 'original', spec: 'Slip-On 51mm' },
+                cockpit: { id: 'ck-barend', finish: 'matte-black', spec: 'Clip-On 50mm' },
+                wheels: { id: 'wh-ohlins', finish: 'matte-black', spec: '17" Forged' }
+              },
+              isCustom: false
+            },
+            {
+              id: 'build-02',
+              code: 'BUILD 02',
+              title: 'Streetfighter Carbon Spec',
+              desc: 'ดุดันสไตล์เนคเก็ตไบค์ยุโรปด้วยท่อ SC-Project Carbon GP ปั๊มบน Brembo RCS19 และล้อฟอร์จ OZ Racing 6 ก้าน',
+              classicImg: 'https://images.unsplash.com/photo-1558980664-3a031cf67ea8?auto=format&fit=crop&w=900&q=85',
+              sportImg: 'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=900&q=85',
+              defaultParts: {
+                exhaust: { id: 'ex-scproject', finish: 'carbon', spec: 'Slip-On 51mm' },
+                cockpit: { id: 'ck-brembo', finish: 'matte-black', spec: '28.6mm Fatbar' },
+                wheels: { id: 'wh-oz', finish: 'gold', spec: '17" Forged' }
+              },
+              isCustom: false
+            },
+            {
+              id: 'build-03',
+              code: 'BUILD 03',
+              title: 'Heritage Scrambler Edition',
+              desc: 'พร้อมลุยทุกเส้นทางด้วยแฮนด์บาร์ทรงสูง Retro Scrambler โช้ค YSS G-Racing ซับแทงก์ และล้อซี่ลวดคลาสสิก',
+              classicImg: 'https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=900&q=85',
+              sportImg: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=900&q=85',
+              defaultParts: {
+                exhaust: { id: 'ex-akrapovic', finish: 'titanium', spec: 'Euro 5 Street' },
+                cockpit: { id: 'ck-scrambler', finish: 'original', spec: '22mm Standard' },
+                wheels: { id: 'wh-yss', finish: 'original', spec: '18" Spoked' }
+              },
+              isCustom: false
+            },
+            {
+              id: 'build-04',
+              code: 'BUILD 04',
+              title: 'Track Archive Titanium',
+              desc: 'เซ็ตอัพสนามแข่งเต็มระบบ ท่อ Yoshimura R-77 Full System ชุดแฮนด์ Rizoma Billet และล้อแมกนีเซียม Marchesini M7RS',
+              classicImg: 'https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=900&q=85',
+              sportImg: 'https://images.unsplash.com/photo-1580310614729-ccd69652491d?auto=format&fit=crop&w=900&q=85',
+              defaultParts: {
+                exhaust: { id: 'ex-yoshimura', finish: 'titanium', spec: 'Full System' },
+                cockpit: { id: 'ck-rizoma', finish: 'matte-black', spec: '28.6mm Fatbar' },
+                wheels: { id: 'wh-marchesini', finish: 'gold', spec: '17" Forged' }
+              },
+              isCustom: false
+            }
+          ]
+        };
+      }
+
+      /* ======================================================================
+         3. APPLICATION STATE & LOCALSTORAGE CMS
+         ====================================================================== */
+      let cmsData = loadCmsData();
+      let currentBuildIdx = 0;
+      let currentStyle = 'classic'; // 'classic' | 'sport'
+      let draftBuild = null;
+      let appliedBuild = null;
+
+      // AI & 360° State
+      let angleMode = 4; // 4 or 8
+      let currentAngle = 0;
+      let isGenerating = false;
+      let spinTimer = null;
+      const tryOnCache = new Map(); // key -> dataURL (0 deg)
+      const turntableFramesCache = new Map(); // key -> { 0: url, 90: url, ... }
+
+      // Bag & Admin State
+      let bag = [];
+      let adminTab = 'exhaust';
+      let adminSearch = '';
+      let editingPartId = null;
+      let pendingFrontData = '';
+      let pendingBackData = '';
+      let resetConfirmTimer = null;
+      let resetConfirmArmed = false;
+      let deleteConfirmMap = {};
+
+      function loadCmsData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.parts && parsed.builds && parsed.builds.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          console.warn('Failed to parse CMS storage, falling back to seed data.');
+        }
+        return getDefaultSeedData();
+      }
+
+      function saveCmsData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
+        } catch (e) {
+          showToast('พื้นที่ LocalStorage เต็ม กรุณาลบรูปขนาดใหญ่หรือลดจำนวนรายการ');
+        }
+        updateCatalogBadge();
+        updateStorageUsage();
+      }
+
+      function cloneObj(o) {
+        return JSON.parse(JSON.stringify(o));
+      }
+
+      function getCurrentBuild() {
+        return cmsData.builds[currentBuildIdx] || cmsData.builds[0];
+      }
+
+      function getPartById(cat, id) {
+        const list = cmsData.parts[cat] || [];
+        return list.find(p => p.id === id) || list[0];
+      }
+
+      function getFinishById(id) {
+        return FINISHES.find(f => f.id === id) || FINISHES[0];
+      }
+
+      function getBaseBikeImage() {
+        const b = getCurrentBuild();
+        return currentStyle === 'sport' ? b.sportImg : b.classicImg;
+      }
+
+      function getComboKey(buildObj) {
+        const b = getCurrentBuild();
+        const o = buildObj || appliedBuild;
+        return [
+          b.id,
+          currentStyle,
+          `${o.exhaust.id}:${o.exhaust.finish}`,
+          `${o.cockpit.id}:${o.cockpit.finish}`,
+          `${o.wheels.id}:${o.wheels.finish}`
+        ].join('|');
+      }
+
+      function getAnglesList() {
+        return angleMode === 8
+          ? [0, 45, 90, 135, 180, 225, 270, 315]
+          : [0, 90, 180, 270];
+      }
+
+      function getChangedCount() {
+        let count = 0;
+        ['exhaust', 'cockpit', 'wheels'].forEach(cat => {
+          if (draftBuild[cat].id !== appliedBuild[cat].id || draftBuild[cat].finish !== appliedBuild[cat].finish) {
+            count++;
+          }
+        });
+        return count;
+      }
+
+      function isBuildCustomizedFromDefault() {
+        const def = getCurrentBuild().defaultParts;
+        return ['exhaust', 'cockpit', 'wheels'].some(cat =>
+          draftBuild[cat].id !== def[cat].id ||
+          draftBuild[cat].finish !== def[cat].finish ||
+          draftBuild[cat].spec !== def[cat].spec
+        );
+      }
+
+      function formatBaht(num) {
+        return '฿' + Number(num || 0).toLocaleString('th-TH');
+      }
+
+      /* ======================================================================
+         4. TOAST NOTIFICATION
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      /* ======================================================================
+         5. IMAGE HELPERS & GEMINI IMAGE ENGINE
+         ====================================================================== */
+      async function extractImageBase64(url) {
+        if (!url) return null;
+        if (url.startsWith('data:image/')) {
+          const match = url.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/);
+          if (match) return { mimeType: match[1], data: match[2] };
+        }
+        // Try CORS fetch
+        try {
+          const res = await fetch(url, { mode: 'cors' });
+          if (res.ok) {
+            const blob = await res.blob();
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onloadend = () => resolve(reader.result);
+              reader.onerror = reject;
+              reader.readAsDataURL(blob);
+            });
+            const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/);
+            if (m) return { mimeType: m[1], data: m[2] };
+          }
+        } catch (e) { /* fallback to canvas */ }
+
+        // Fallback via Canvas
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.crossOrigin = 'anonymous';
+            im.onload = () => resolve(im);
+            im.onerror = reject;
+            im.src = url;
+          });
+          const canvas = document.createElement('canvas');
+          const maxDim = 900;
+          let w = img.naturalWidth || 600;
+          let h = img.naturalHeight || 800;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          return { mimeType: 'image/jpeg', data: dataUrl.split(',')[1] };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function callGeminiImageAPI(partsPayload) {
+        const models = ['gemini-3.1-flash-image', 'gemini-2.5-flash-image'];
+        let lastErr = null;
+
+        for (const modelName of models) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{ role: 'user', parts: partsPayload }],
+            generationConfig: {
+              responseModalities: ['IMAGE'],
+              imageConfig: { aspectRatio: '3:4' }
+            }
+          };
+
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+              }
+              const json = await res.json();
+              const imgPart = json?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+              if (imgPart) {
+                const mime = imgPart.inlineData.mimeType || 'image/png';
+                return `data:${mime};base64,${imgPart.inlineData.data}`;
+              }
+              throw new Error('No image returned from Gemini');
+            } catch (err) {
+              lastErr = err;
+              if (attempt < 2) {
+                await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+              }
+            }
+          }
+        }
+        throw lastErr || new Error('AI Image generation failed');
+      }
+
+      function setAiOverlay(visible, title = '', sub = '', progress = null) {
+        const overlay = document.getElementById('aiOverlay');
+        const tEl = document.getElementById('aiStatusTitle');
+        const sEl = document.getElementById('aiStatusSub');
+        const pWrap = document.getElementById('aiProgressWrap');
+        const pBar = document.getElementById('aiProgressBar');
+
+        overlay.classList.toggle('show', visible);
+        if (title) tEl.textContent = title;
+        if (sub) sEl.textContent = sub;
+        if (progress !== null) {
+          pWrap.classList.add('show');
+          pBar.style.width = `${Math.max(0, Math.min(100, progress))}%`;
+        } else {
+          pWrap.classList.remove('show');
+        }
+      }
+
+      /**
+       * โหมด 1: Angle-Locked Virtual Motorcycle Fitment (0°)
+       */
+      async function runVirtualFitment(forceRegen = false) {
+        if (isGenerating) return;
+        stopAutoSpin();
+
+        const targetBuild = cloneObj(draftBuild);
+        const comboKey = getComboKey(targetBuild);
+
+        if (!forceRegen && tryOnCache.has(comboKey)) {
+          appliedBuild = targetBuild;
+          currentAngle = 0;
+          renderAll();
+          showToast('โหลดภาพติดตั้งอะไหล่จากแคชแล้ว');
+          return;
+        }
+
+        isGenerating = true;
+        setAiOverlay(true, 'กำลังติดตั้งอะไหล่แต่งด้วย AI...', 'ล็อกตัวถังรถ เครื่องยนต์ มุมกล้อง และแสงเงาสตูดิโอ 100%');
+
+        try {
+          const baseImgData = await extractImageBase64(getBaseBikeImage());
+          const exPart = getPartById('exhaust', targetBuild.exhaust.id);
+          const ckPart = getPartById('cockpit', targetBuild.cockpit.id);
+          const whPart = getPartById('wheels', targetBuild.wheels.id);
+
+          const exFin = getFinishById(targetBuild.exhaust.finish);
+          const ckFin = getFinishById(targetBuild.cockpit.finish);
+          const whFin = getFinishById(targetBuild.wheels.finish);
+
+          const partsPayload = [];
+          let refNotes = '';
+          let refIndex = 1;
+
+          if (baseImgData) {
+            partsPayload.push({ inlineData: baseImgData });
+            refNotes += `Reference Image #1 is the base motorcycle. LOCK the motorcycle chassis, fuel tank, engine block, camera angle, parking stance, studio lighting, and neutral studio background 100% identically.\n`;
+          }
+
+          // Attach custom uploaded part images if available
+          const customList = [
+            { label: 'EXHAUST', part: exPart },
+            { label: 'COCKPIT/HANDLEBAR/MIRRORS', part: ckPart },
+            { label: 'WHEELS/SUSPENSION', part: whPart }
+          ];
+
+          for (const item of customList) {
+            if (item.part.isCustom && item.part.image) {
+              const pData = await extractImageBase64(item.part.image);
+              if (pData) {
+                refIndex++;
+                partsPayload.push({ inlineData: pData });
+                refNotes += `Reference Image #${refIndex} is the exact custom ${item.label} part (${item.part.name}). Faithfully replicate its exact shape, metal/carbon texture, and design.\n`;
+              }
+            }
+          }
+
+          const prompt = `High-end minimalist editorial motorcycle studio photography (3:4 portrait).
+${refNotes}
+ONLY replace these 3 custom aftermarket parts on the motorcycle while keeping everything else 100% locked:
+1. EXHAUST: ${exPart.name} (${exPart.aiDesc}) in ${exFin.en} finish.
+2. COCKPIT (Handlebars & Mirrors): ${ckPart.name} (${ckPart.aiDesc}) in ${ckFin.en} finish.
+3. WHEELS & SUSPENSION: ${whPart.name} (${whPart.aiDesc}) in ${whFin.en} finish.
+Photorealistic studio lighting, crisp reflections, clean minimal light-grey studio backdrop, no text or watermarks.`;
+
+          partsPayload.push({ text: prompt });
+
+          const generatedUrl = await callGeminiImageAPI(partsPayload);
+          tryOnCache.set(comboKey, generatedUrl);
+
+          // Store 0° frame in turntable cache
+          const frames = turntableFramesCache.get(comboKey) || {};
+          frames[0] = generatedUrl;
+          turntableFramesCache.set(comboKey, frames);
+
+          appliedBuild = targetBuild;
+          currentAngle = 0;
+          showToast('✨ ติดตั้งชุดอะไหล่แต่งบนรถเรียบร้อยแล้ว!');
+        } catch (err) {
+          console.error(err);
+          // Graceful fallback: apply selection so user can still inspect UI
+          appliedBuild = targetBuild;
+          showToast('ไม่สามารถเชื่อมต่อ Gemini API ได้ในขณะนี้ (อัปเดตข้อมูลชุดแต่งแล้ว)');
+        } finally {
+          isGenerating = false;
+          setAiOverlay(false);
+          renderAll();
+        }
+      }
+
+      /**
+       * โหมด 2: AI Multi-Angle 360° Turntable Generator (Concurrency = 2)
+       */
+      async function generate360Turntable() {
+        if (isGenerating) return;
+        stopAutoSpin();
+
+        // If draft has pending changes, run 0° fitment first automatically
+        if (getChangedCount() > 0) {
+          await runVirtualFitment(false);
+        }
+
+        const comboKey = getComboKey(appliedBuild);
+        const angles = getAnglesList();
+        const existingFrames = turntableFramesCache.get(comboKey) || {};
+
+        // Ensure 0° frame exists
+        const zeroUrl = tryOnCache.get(comboKey) || getBaseBikeImage();
+        existingFrames[0] = zeroUrl;
+        turntableFramesCache.set(comboKey, existingFrames);
+
+        const missingAngles = angles.filter(a => a !== 0 && !existingFrames[a]);
+        if (missingAngles.length === 0) {
+          showToast('✓ มุมมอง 360° พร้อมใช้งานแล้ว');
+          startAutoSpin();
+          return;
+        }
+
+        isGenerating = true;
+        let completed = angles.length - missingAngles.length;
+        const total = angles.length;
+        setAiOverlay(
+          true,
+          `กำลังสร้างมุมมอง 360° (${completed}/${total} มุม)`,
+          'เรนเดอร์ทีละ 2 มุมพร้อมกันเพื่อความรวดเร็วและแม่นยำ...',
+          Math.round((completed / total) * 100)
+        );
+
+        try {
+          const refZeroData = await extractImageBase64(zeroUrl);
+          const exPart = getPartById('exhaust', appliedBuild.exhaust.id);
+          const ckPart = getPartById('cockpit', appliedBuild.cockpit.id);
+          const whPart = getPartById('wheels', appliedBuild.wheels.id);
+
+          // Pre-extract optional rear/detail images for 135°, 180°, 225°
+          const rearRefs = [];
+          for (const p of [exPart, ckPart, whPart]) {
+            if (p.backImage) {
+              const bData = await extractImageBase64(p.backImage);
+              if (bData) rearRefs.push({ name: p.name, data: bData });
+            }
+          }
+
+          const angleDescMap = {
+            45: 'front three-quarter 45-degree view showing headlight, cockpit and side profile',
+            90: 'direct front view (90 degrees) showing headlight, forks, handlebars and mirrors symmetrically',
+            135: 'rear three-quarter right view (135 degrees) showing tail section and exhaust',
+            180: 'opposite side / rear-side 180-degree view showing the other side of the motorcycle and rear details',
+            225: 'rear three-quarter left view (225 degrees) showing chain/swingarm and tail',
+            270: 'direct rear tail view (270 degrees) showing rear tire, tail light and exhaust tip',
+            315: 'front-left three-quarter view (315 degrees) showing left profile and front wheel'
+          };
+
+          // Concurrency = 2 worker pool
+          let idx = 0;
+          async function worker() {
+            while (idx < missingAngles.length) {
+              const angle = missingAngles[idx++];
+              const partsPayload = [];
+              if (refZeroData) partsPayload.push({ inlineData: refZeroData });
+
+              let extraRearNote = '';
+              if ([135, 180, 225].includes(angle) && rearRefs.length > 0) {
+                rearRefs.forEach((r, i) => {
+                  partsPayload.push({ inlineData: r.data });
+                  extraRearNote += `Use Reference Image #${i + 2} for the rear/detail view of ${r.name}. `;
+                });
+              }
+
+              const prompt = `Studio 360-degree turntable photography of the EXACT SAME custom motorcycle from Reference Image #1, rotated smoothly on a studio turntable to ${angle} degrees (${angleDescMap[angle] || angle + ' degrees'}).
+Maintain 100% consistent motorcycle model, paint, custom exhaust (${exPart.name}), cockpit (${ckPart.name}), wheels/suspension (${whPart.name}), studio lighting, and clean minimal light-grey background. ${extraRearNote}No text or watermarks.`;
+
+              partsPayload.push({ text: prompt });
+
+              try {
+                const url = await callGeminiImageAPI(partsPayload);
+                existingFrames[angle] = url;
+              } catch (e) {
+                console.warn(`Angle ${angle}° failed:`, e);
+              }
+
+              completed++;
+              setAiOverlay(
+                true,
+                `กำลังสร้างมุมมอง 360° (${completed}/${total} มุม)`,
+                `เรนเดอร์มุม ${angle}° เสร็จสิ้น...`,
+                Math.round((completed / total) * 100)
+              );
+            }
+          }
+
+          await Promise.all([worker(), worker()]);
+          turntableFramesCache.set(comboKey, existingFrames);
+          showToast('🎉 สร้างมุมมอง 360° เสร็จสมบูรณ์! กำลังเริ่มหมุนอัตโนมัติ');
+          renderAll();
+          startAutoSpin();
+        } catch (err) {
+          console.error(err);
+          showToast('เกิดข้อผิดพลาดในการสร้างมุมมอง 360°');
+        } finally {
+          isGenerating = false;
+          setAiOverlay(false);
+          renderAll();
+        }
+      }
+
+      /* ======================================================================
+         6. 360° TURNTABLE ROTATION & POINTER DRAG
+         ====================================================================== */
+      function getAvailableFramesForCurrent() {
+        const key = getComboKey(appliedBuild);
+        return turntableFramesCache.get(key) || {};
+      }
+
+      function is360Ready() {
+        const frames = getAvailableFramesForCurrent();
+        const angles = getAnglesList();
+        return angles.every(a => a === 0 || Boolean(frames[a]));
+      }
+
+      function stepAngle(dir) {
+        const angles = getAnglesList();
+        const curIdx = angles.indexOf(currentAngle);
+        const nextIdx = (curIdx + dir + angles.length) % angles.length;
+        currentAngle = angles[nextIdx];
+        renderStageImageAndDock();
+      }
+
+      function startAutoSpin() {
+        stopAutoSpin();
+        const speed = angleMode === 8 ? 680 : 950;
+        spinTimer = setInterval(() => {
+          stepAngle(1);
+        }, speed);
+        renderStageImageAndDock();
+      }
+
+      function stopAutoSpin() {
+        if (spinTimer) {
+          clearInterval(spinTimer);
+          spinTimer = null;
+          renderStageImageAndDock();
+        }
+      }
+
+      function setupPointerDrag() {
+        const frame = document.getElementById('bikeFrame');
+        let dragging = false;
+        let startX = 0;
+
+        frame.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.hotspot') || e.target.closest('.pending-banner')) return;
+          dragging = true;
+          startX = e.clientX;
+          frame.classList.add('grabbing');
+          frame.setPointerCapture(e.pointerId);
+          stopAutoSpin();
+        });
+
+        frame.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const threshold = angleMode === 8 ? 28 : 44;
+          if (Math.abs(dx) >= threshold) {
+            stepAngle(dx > 0 ? 1 : -1);
+            startX = e.clientX;
+          }
+        });
+
+        const endDrag = () => {
+          dragging = false;
+          frame.classList.remove('grabbing');
+        };
+        frame.addEventListener('pointerup', endDrag);
+        frame.addEventListener('pointercancel', endDrag);
+      }
+
+      /* ======================================================================
+         7. RENDERING UI (STAGE, SIDEBAR, BAG, ADMIN)
+         ====================================================================== */
+      function selectBuild(idx) {
+        stopAutoSpin();
+        currentBuildIdx = (idx + cmsData.builds.length) % cmsData.builds.length;
+        const b = getCurrentBuild();
+        draftBuild = cloneObj(b.defaultParts);
+        appliedBuild = cloneObj(b.defaultParts);
+        currentAngle = 0;
+        renderAll();
+      }
+
+      function renderAll() {
+        updateCatalogBadge();
+        renderStageHeader();
+        renderStageImageAndDock();
+        renderSummaryBar();
+        renderThumbStrip();
+        renderSidebarHeader();
+        renderPartCards();
+        renderSidebarFooter();
+        renderBagBadge();
+      }
+
+      function updateCatalogBadge() {
+        const total = cmsData.parts.exhaust.length + cmsData.parts.cockpit.length + cmsData.parts.wheels.length;
+        document.getElementById('catalogCountBadge').textContent = total;
+      }
+
+      function renderStageHeader() {
+        const b = getCurrentBuild();
+        const num = String(currentBuildIdx + 1).padStart(2, '0');
+        const tot = String(cmsData.builds.length).padStart(2, '0');
+        document.getElementById('stageBuildBadge').textContent = `${num} / ${tot} · ${b.code}`;
+
+        const modeBadge = document.getElementById('stageModeBadge');
+        const changed = getChangedCount();
+        const hasAi = tryOnCache.has(getComboKey(appliedBuild));
+
+        modeBadge.className = 'pill-mode';
+        if (changed > 0) {
+          modeBadge.classList.add('pending');
+          modeBadge.textContent = `เลือกใหม่ ${changed} ชิ้น · รอลองติดตั้งบนรถ`;
+        } else if (hasAi) {
+          modeBadge.classList.add('ai-active');
+          modeBadge.textContent = 'ANGLE LOCKED · AI FITMENT';
+        } else {
+          modeBadge.textContent = 'ANGLE LOCKED · มุมรถเดิม';
+        }
+
+        document.getElementById('btnStyleSport').classList.toggle('active', currentStyle === 'sport');
+        document.getElementById('btnStyleClassic').classList.toggle('active', currentStyle === 'classic');
+
+        // Pending Banner
+        const banner = document.getElementById('pendingBanner');
+        if (changed > 0) {
+          banner.classList.add('show');
+          document.getElementById('pendingBannerText').textContent = `✨ เลือกเปลี่ยน ${changed} ชิ้นแล้ว · กดเพื่อลองติดตั้งบนรถ`;
+        } else {
+          banner.classList.remove('show');
+        }
+      }
+
+      function renderStageImageAndDock() {
+        const imgEl = document.getElementById('stageBikeImg');
+        const b = getCurrentBuild();
+        const key = getComboKey(appliedBuild);
+        const frames = turntableFramesCache.get(key) || {};
+        const zeroUrl = tryOnCache.get(key) || getBaseBikeImage();
+        const displayUrl = (currentAngle === 0 ? zeroUrl : frames[currentAngle]) || zeroUrl;
+
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = makeFallbackSvg(b.title, `${b.code} · ${currentStyle.toUpperCase()}`);
+        };
+        imgEl.src = displayUrl;
+
+        // Angle Badge
+        const ready = is360Ready();
+        const angleBadge = document.getElementById('angleBadge');
+        angleBadge.textContent = ready
+          ? `${currentAngle}° · ↔ ลากเพื่อหมุน 360°`
+          : `${currentAngle}° · กดสร้าง 360° ด้านล่าง`;
+
+        // Hotspots visible only at 0°
+        ['exhaust', 'cockpit', 'wheels'].forEach(cat => {
+          const hs = document.getElementById(`hs-${cat}`);
+          hs.style.display = currentAngle === 0 ? 'flex' : 'none';
+          const part = getPartById(cat, appliedBuild[cat].id);
+          document.getElementById(`hs-${cat}-name`).textContent = part.shortName;
+          document.getElementById(`hs-${cat}-price`).textContent = formatBaht(part.price);
+        });
+
+        // Dock buttons
+        document.getElementById('btnMode4').classList.toggle('active', angleMode === 4);
+        document.getElementById('btnMode8').classList.toggle('active', angleMode === 8);
+
+        const genBtn = document.getElementById('btnGen360');
+        genBtn.classList.toggle('ready', ready);
+        genBtn.textContent = ready ? '✓ 360° พร้อมหมุน' : '🔄 สร้างมุมมอง 360°';
+
+        const spinBtn = document.getElementById('btnAutoSpin');
+        spinBtn.classList.toggle('spinning', Boolean(spinTimer));
+        spinBtn.textContent = spinTimer ? '⏸ หยุดหมุน' : '▶ หมุนอัตโนมัติ';
+
+        document.getElementById('angleDirText').textContent = ANGLE_LABELS[currentAngle] || `🧭 มุม ${currentAngle}°`;
+
+        // Angle quick-jump pills
+        const pillsWrap = document.getElementById('anglePills');
+        pillsWrap.innerHTML = '';
+        getAnglesList().forEach(ang => {
+          const btn = document.createElement('button');
+          btn.className = 'angle-pill' + (ang === currentAngle ? ' active' : '') + (ang === 0 || frames[ang] ? ' has-frame' : '');
+          btn.textContent = `${ang}°`;
+          btn.addEventListener('click', () => {
+            stopAutoSpin();
+            currentAngle = ang;
+            renderStageImageAndDock();
+          });
+          pillsWrap.appendChild(btn);
+        });
+      }
+
+      function renderSummaryBar() {
+        const ex = getPartById('exhaust', appliedBuild.exhaust.id);
+        const ck = getPartById('cockpit', appliedBuild.cockpit.id);
+        const wh = getPartById('wheels', appliedBuild.wheels.id);
+        const exF = getFinishById(appliedBuild.exhaust.finish).name;
+        const ckF = getFinishById(appliedBuild.cockpit.finish).name;
+        const whF = getFinishById(appliedBuild.wheels.finish).name;
+        document.getElementById('buildSummaryText').textContent =
+          `${ex.shortName} (${exF}) · ${ck.shortName} (${ckF}) · ${wh.shortName} (${whF})`;
+      }
+
+      function renderThumbStrip() {
+        const strip = document.getElementById('thumbStrip');
+        strip.innerHTML = '';
+        cmsData.builds.forEach((b, idx) => {
+          const item = document.createElement('button');
+          item.className = 'thumb-item' + (idx === currentBuildIdx ? ' active' : '');
+          item.title = `${b.code}: ${b.title}`;
+          const img = document.createElement('img');
+          img.src = currentStyle === 'sport' ? b.sportImg : b.classicImg;
+          img.alt = b.title;
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = makeFallbackSvg(b.code, b.title);
+          };
+          item.appendChild(img);
+          item.addEventListener('click', () => selectBuild(idx));
+          strip.appendChild(item);
+        });
+      }
+
+      function renderSidebarHeader() {
+        const b = getCurrentBuild();
+        document.getElementById('sidebarBuildEyebrow').textContent = `${b.code} · ${currentStyle === 'sport' ? 'SPORT / NAKED' : 'CLASSIC / CAFE'}`;
+        document.getElementById('sidebarBuildTitle').textContent = b.title;
+        document.getElementById('sidebarBuildDesc').textContent = b.desc;
+        document.getElementById('btnResetBuild').classList.toggle('show', isBuildCustomizedFromDefault());
+      }
+
+      function renderPartCards() {
+        const container = document.getElementById('partCardsContainer');
+        container.innerHTML = '';
+
+        ['exhaust', 'cockpit', 'wheels'].forEach(catKey => {
+          const catMeta = CATEGORIES[catKey];
+          const draftSel = draftBuild[catKey];
+          const appSel = appliedBuild[catKey];
+          const part = getPartById(catKey, draftSel.id);
+          const finish = getFinishById(draftSel.finish);
+          const isPending = draftSel.id !== appSel.id || draftSel.finish !== appSel.finish;
+
+          const card = document.createElement('div');
+          card.className = 'part-card' + (isPending ? ' pending-change' : '');
+          card.id = `card-${catKey}`;
+
+          // Hover sync with Hotspot
+          card.addEventListener('mouseenter', () => {
+            const hs = document.getElementById(`hs-${catKey}`);
+            if (hs) hs.classList.add('active');
+          });
+          card.addEventListener('mouseleave', () => {
+            const hs = document.getElementById(`hs-${catKey}`);
+            if (hs) hs.classList.remove('active');
+          });
+
+          // Top row
+          const top = document.createElement('div');
+          top.className = 'part-card-top';
+
+          const thumb = document.createElement('img');
+          thumb.className = 'part-thumb';
+          thumb.src = part.image;
+          thumb.alt = part.name;
+          thumb.onerror = () => {
+            thumb.onerror = null;
+            thumb.src = makeFallbackSvg(part.shortName, catMeta.code);
+          };
+
+          const info = document.createElement('div');
+          info.className = 'part-info';
+          info.innerHTML = `
+            <div class="part-badges">
+              <span class="cat-tag">${catMeta.code} · ${catMeta.th}</span>
+              <span class="status-tag ${isPending ? 'pending' : ''}">${isPending ? 'เลือกใหม่ · รอลองติดตั้ง' : 'ติดตั้งบนรถแล้ว'}</span>
+              ${part.isCustom ? '<span class="status-tag custom">รูปจากหลังบ้าน</span>' : ''}
+            </div>
+            <div class="part-name">${part.name}</div>
+            <div class="part-meta-row">
+              <span class="part-sub">${finish.name} · ${draftSel.spec}</span>
+              <span class="part-price tabular">${formatBaht(part.price)}</span>
+            </div>
+          `;
+
+          const addBtn = document.createElement('button');
+          addBtn.className = 'btn-quick-add';
+          addBtn.title = 'เพิ่มลงตะกร้าทันที';
+          addBtn.textContent = '+';
+          addBtn.addEventListener('click', () => {
+            addToBag(part, finish.name, draftSel.spec);
+          });
+
+          top.appendChild(thumb);
+          top.appendChild(info);
+          top.appendChild(addBtn);
+          card.appendChild(top);
+
+          // Controls
+          const controls = document.createElement('div');
+          controls.className = 'part-controls';
+
+          // Swap Chips
+          const swapWrap = document.createElement('div');
+          swapWrap.innerHTML = `<span class="ctrl-label">เปลี่ยนแบบ (Swap Part)</span>`;
+          const chipsRow = document.createElement('div');
+          chipsRow.className = 'swap-chips';
+
+          cmsData.parts[catKey].forEach(p => {
+            const chip = document.createElement('button');
+            chip.className = 'swap-chip' + (p.id === draftSel.id ? ' active' : '');
+            chip.textContent = p.shortName;
+            chip.addEventListener('click', () => {
+              draftBuild[catKey].id = p.id;
+              if (!p.specs.includes(draftBuild[catKey].spec)) {
+                draftBuild[catKey].spec = p.specs[0] || '';
+              }
+              renderAll();
+            });
+            chipsRow.appendChild(chip);
+          });
+
+          const addCustomChip = document.createElement('button');
+          addCustomChip.className = 'swap-chip add-custom-chip';
+          addCustomChip.textContent = catMeta.addLabel;
+          addCustomChip.addEventListener('click', () => openAdminModal(catKey));
+          chipsRow.appendChild(addCustomChip);
+
+          swapWrap.appendChild(chipsRow);
+          controls.appendChild(swapWrap);
+
+          // Finish Swatches & Spec Pills
+          const fsRow = document.createElement('div');
+          fsRow.className = 'finish-spec-row';
+
+          const swGroup = document.createElement('div');
+          swGroup.innerHTML = `<span class="ctrl-label">สี / พื้นผิววัสดุ</span>`;
+          const swList = document.createElement('div');
+          swList.className = 'swatches';
+          FINISHES.forEach(f => {
+            const sb = document.createElement('button');
+            sb.className = 'swatch-btn' + (f.id === draftSel.finish ? ' active' : '');
+            sb.title = f.name;
+            sb.innerHTML = `<span class="swatch-fill" style="background:${f.css}"></span>`;
+            sb.addEventListener('click', () => {
+              draftBuild[catKey].finish = f.id;
+              renderAll();
+            });
+            swList.appendChild(sb);
+          });
+          swGroup.appendChild(swList);
+
+          const spGroup = document.createElement('div');
+          spGroup.innerHTML = `<span class="ctrl-label">สเปก / ขนาด</span>`;
+          const spList = document.createElement('div');
+          spList.className = 'spec-pills';
+          (part.specs || []).forEach(sp => {
+            const spBtn = document.createElement('button');
+            spBtn.className = 'spec-pill' + (sp === draftSel.spec ? ' active' : '');
+            spBtn.textContent = sp;
+            spBtn.addEventListener('click', () => {
+              draftBuild[catKey].spec = sp;
+              renderAll();
+            });
+            spList.appendChild(spBtn);
+          });
+          spGroup.appendChild(spList);
+
+          fsRow.appendChild(swGroup);
+          fsRow.appendChild(spGroup);
+          controls.appendChild(fsRow);
+
+          card.appendChild(controls);
+          container.appendChild(card);
+        });
+      }
+
+      function renderSidebarFooter() {
+        const pillsWrap = document.getElementById('selectedMiniPills');
+        pillsWrap.innerHTML = '';
+
+        let totalRegular = 0;
+        const changed = getChangedCount();
+
+        ['exhaust', 'cockpit', 'wheels'].forEach(catKey => {
+          const part = getPartById(catKey, draftBuild[catKey].id);
+          totalRegular += Number(part.price || 0);
+          const isChanged = draftBuild[catKey].id !== appliedBuild[catKey].id || draftBuild[catKey].finish !== appliedBuild[catKey].finish;
+          const pill = document.createElement('span');
+          pill.className = 'mini-pill' + (isChanged ? ' changed' : '');
+          pill.textContent = part.shortName;
+          pillsWrap.appendChild(pill);
+        });
+
+        const tryBtn = document.getElementById('btnTryOnMain');
+        if (changed > 0) {
+          tryBtn.className = 'btn-tryon-main';
+          tryBtn.innerHTML = `<span>✨ ลองติดตั้งชุดนี้บนรถ (มุมเดิม)</span><span class="change-count-badge tabular">${changed} ชิ้น</span>`;
+        } else {
+          tryBtn.className = 'btn-tryon-main synced';
+          tryBtn.innerHTML = `<span>✓ ติดตั้งบนรถแล้ว · กดสร้างภาพใหม่</span>`;
+        }
+
+        const discounted = Math.round(totalRegular * 0.9);
+        document.getElementById('bundleRegularPrice').textContent = formatBaht(totalRegular);
+        document.getElementById('bundleFinalPrice').textContent = formatBaht(discounted);
+        document.getElementById('btnAddBundle').textContent = `Add Full Custom Kit to Bag — ${formatBaht(discounted)}`;
+      }
+
+      /* ======================================================================
+         8. SHOPPING BAG DRAWER
+         ====================================================================== */
+      function addToBag(part, finishName, spec) {
+        const key = `${part.id}|${finishName}|${spec}`;
+        const existing = bag.find(i => i.key === key);
+        if (existing) {
+          existing.qty++;
+        } else {
+          bag.push({
+            key,
+            id: part.id,
+            name: part.name,
+            image: part.image,
+            finish: finishName,
+            spec,
+            price: Number(part.price || 0),
+            qty: 1
+          });
+        }
+        renderBagBadge();
+        showToast(`เพิ่ม "${part.shortName}" ลงตะกร้าแล้ว`);
+      }
+
+      function addFullBundleToBag() {
+        ['exhaust', 'cockpit', 'wheels'].forEach(catKey => {
+          const part = getPartById(catKey, draftBuild[catKey].id);
+          const fin = getFinishById(draftBuild[catKey].finish).name;
+          const discountedPrice = Math.round(Number(part.price || 0) * 0.9);
+          const key = `${part.id}|${fin}|${draftBuild[catKey].spec}|bundle`;
+          const existing = bag.find(i => i.key === key);
+          if (existing) {
+            existing.qty++;
+          } else {
+            bag.push({
+              key,
+              id: part.id,
+              name: `${part.name} (Kit -10%)`,
+              image: part.image,
+              finish: fin,
+              spec: draftBuild[catKey].spec,
+              price: discountedPrice,
+              qty: 1
+            });
+          }
+        });
+        renderBagBadge();
+        openBagDrawer();
+        showToast('เพิ่ม Full Custom Kit (-10%) ลงตะกร้าแล้ว!');
+      }
+
+      function renderBagBadge() {
+        const count = bag.reduce((sum, i) => sum + i.qty, 0);
+        document.getElementById('bagCountBadge').textContent = count;
+        document.getElementById('bagDrawerCount').textContent = count;
+      }
+
+      function openBagDrawer() {
+        renderBagDrawer();
+        document.getElementById('bagBackdrop').classList.add('open');
+        document.getElementById('bagDrawer').classList.add('open');
+      }
+
+      function closeBagDrawer() {
+        document.getElementById('bagBackdrop').classList.remove('open');
+        document.getElementById('bagDrawer').classList.remove('open');
+      }
+
+      function renderBagDrawer() {
+        const body = document.getElementById('bagBody');
+        const footer = document.getElementById('bagFooter');
+        footer.style.display = bag.length ? 'flex' : 'none';
+
+        if (!bag.length) {
+          body.innerHTML = `<div class="bag-empty">ยังไม่มีอะไหล่แต่งในตะกร้า<br/>เลือกอะไหล่จากแถบด้านขวาแล้วกด "+" เพื่อเพิ่มได้เลย</div>`;
+          return;
+        }
+
+        body.innerHTML = '';
+        let total = 0;
+
+        bag.forEach((item, idx) => {
+          total += item.price * item.qty;
+          const row = document.createElement('div');
+          row.className = 'bag-item';
+          row.innerHTML = `
+            <img class="bag-item-img" src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='${makeFallbackSvg(item.name, 'PART')}'" />
+            <div class="bag-item-info">
+              <div style="font-size:13px;font-weight:700;">${item.name}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">${item.finish} · ${item.spec}</div>
+              <div style="font-size:13px;font-weight:700;margin-top:3px;" class="tabular">${formatBaht(item.price * item.qty)}</div>
+              <div class="bag-item-qty">
+                <button class="qty-btn" data-act="dec" data-idx="${idx}">−</button>
+                <span class="tabular" style="font-size:12.5px;font-weight:700;">${item.qty}</span>
+                <button class="qty-btn" data-act="inc" data-idx="${idx}">+</button>
+                <button style="margin-left:auto;font-size:11.5px;color:var(--red-text);font-weight:600;" data-act="del" data-idx="${idx}">ลบออก</button>
+              </div>
+            </div>
+          `;
+          body.appendChild(row);
+        });
+
+        body.querySelectorAll('button[data-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.idx);
+            const act = btn.dataset.act;
+            if (act === 'inc') bag[i].qty++;
+            else if (act === 'dec') {
+              bag[i].qty--;
+              if (bag[i].qty <= 0) bag.splice(i, 1);
+            } else if (act === 'del') {
+              bag.splice(i, 1);
+            }
+            renderBagBadge();
+            renderBagDrawer();
+          });
+        });
+
+        document.getElementById('bagTotalText').textContent = formatBaht(total);
+      }
+
+      function handleDemoCheckout() {
+        const orderNo = 'MOTO-' + Math.floor(100000 + Math.random() * 900000);
+        bag = [];
+        renderBagBadge();
+        document.getElementById('bagFooter').style.display = 'none';
+        document.getElementById('bagBody').innerHTML = `
+          <div class="checkout-success">
+            <div class="success-icon">✓</div>
+            <h4 style="font-size:18px;font-weight:800;">สั่งซื้ออะไหล่แต่งสำเร็จ!</h4>
+            <p style="font-size:13px;color:var(--text-muted);">หมายเลขคำสั่งซื้อ: <strong class="tabular">${orderNo}</strong><br/>ขอบคุณที่ใช้บริการ ATELIER MOTO // GARAGE</p>
+            <div style="margin-top:8px;padding:8px 14px;border-radius:var(--r-sm);background:var(--studio);font-size:11.5px;font-weight:600;">
+              ผู้พัฒนาระบบ: ครูวัชรปัญญา ชมราษี ชั้น ม.5/0 เลขที่ 0
+            </div>
+            <button class="btn-primary-full" style="margin-top:12px;max-width:220px;" id="btnCloseAfterOrder">กลับไปแต่งรถต่อ</button>
+          </div>
+        `;
+        document.getElementById('btnCloseAfterOrder').addEventListener('click', closeBagDrawer);
+      }
+
+      /* ======================================================================
+         9. ADMIN STUDIO CMS MODAL
+         ====================================================================== */
+      function updateStorageUsage() {
+        const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || '']).size;
+        const text = bytes > 1024 * 1024
+          ? (bytes / (1024 * 1024)).toFixed(2) + ' MB'
+          : (bytes / 1024).toFixed(1) + ' KB';
+        const el = document.getElementById('storageUsageText');
+        if (el) el.textContent = text;
+      }
+
+      function updateAdminTabCounts() {
+        document.getElementById('tabCount-exhaust').textContent = cmsData.parts.exhaust.length;
+        document.getElementById('tabCount-cockpit').textContent = cmsData.parts.cockpit.length;
+        document.getElementById('tabCount-wheels').textContent = cmsData.parts.wheels.length;
+        document.getElementById('tabCount-bikes').textContent = cmsData.builds.length;
+      }
+
+      function openAdminModal(initialTab = 'exhaust') {
+        stopAutoSpin();
+        adminTab = initialTab;
+        editingPartId = null;
+        pendingFrontData = '';
+        pendingBackData = '';
+        document.getElementById('adminModalBackdrop').classList.add('open');
+        updateStorageUsage();
+        renderAdminTabsAndBody();
+      }
+
+      function closeAdminModal() {
+        document.getElementById('adminModalBackdrop').classList.remove('open');
+      }
+
+      function compressImageFile(file, maxDim, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.naturalWidth;
+              let h = img.naturalHeight;
+              if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderAdminTabsAndBody() {
+        updateAdminTabCounts();
+        document.querySelectorAll('.admin-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === adminTab);
+        });
+        if (adminTab === 'bikes') {
+          renderAdminBikesView();
+        } else {
+          renderAdminPartsView();
+        }
+      }
+
+      function renderAdminPartsView() {
+        const body = document.getElementById('adminBody');
+        const catMeta = CATEGORIES[adminTab];
+        const editingPart = editingPartId ? cmsData.parts[adminTab].find(p => p.id === editingPartId) : null;
+        const selectedSpecs = editingPart ? [...editingPart.specs] : [catMeta.specs[0]];
+
+        body.innerHTML = `
+          <div class="admin-parts-grid">
+            <!-- Left Form (415px) -->
+            <form class="admin-form-card" id="partAdminForm">
+              <div style="font-size:14px;font-weight:800;">
+                ${editingPart ? '✏️ แก้ไขข้อมูลอะไหล่' : '➕ เพิ่มอะไหล่แต่งใหม่'} (${catMeta.th})
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">รูปมุมหลัก (Front/Main View — บีบอัดอัตโนมัติไม่เกิน 640px)</label>
+                <div class="dropzone" id="frontDropzone">
+                  <img class="dropzone-preview ${pendingFrontData || editingPart?.image ? 'show' : ''}" id="frontPreview" src="${pendingFrontData || editingPart?.image || ''}" />
+                  <span class="dropzone-text">คลิกหรือลากไฟล์รูปมาวางที่นี่</span>
+                  <input type="file" id="frontFileInput" accept="image/*" hidden />
+                </div>
+                <input type="url" class="form-input" id="frontUrlInput" placeholder="หรือวางลิงก์ URL รูปภาพ..." value="${editingPart && !editingPart.image.startsWith('data:') ? editingPart.image : ''}" />
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">รูปด้านหลัง/รายละเอียด (Rear/Detail View — ไม่บังคับ, ใช้กับมุม 180°)</label>
+                <div class="dropzone" id="backDropzone">
+                  <img class="dropzone-preview ${pendingBackData || editingPart?.backImage ? 'show' : ''}" id="backPreview" src="${pendingBackData || editingPart?.backImage || ''}" />
+                  <span class="dropzone-text">คลิกหรือลากรูปด้านหลัง (ไม่เกิน 560px)</span>
+                  <input type="file" id="backFileInput" accept="image/*" hidden />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-row">
+                  <label class="form-label">หมวดหมู่</label>
+                  <select class="form-select" id="partCatSelect">
+                    <option value="exhaust" ${adminTab === 'exhaust' ? 'selected' : ''}>ท่อไอเสีย (Exhaust)</option>
+                    <option value="cockpit" ${adminTab === 'cockpit' ? 'selected' : ''}>แฮนด์/กระจก (Cockpit)</option>
+                    <option value="wheels" ${adminTab === 'wheels' ? 'selected' : ''}>ล้อ/โช้ค (Wheels)</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label class="form-label">ราคา (บาท)</label>
+                  <input type="number" class="form-input tabular" id="partPriceInput" required min="0" value="${editingPart ? editingPart.price : 9900}" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">ชื่ออะไหล่เต็ม</label>
+                <input type="text" class="form-input" id="partNameInput" required placeholder="เช่น Akrapovič Carbon Slip-On" value="${editingPart ? editingPart.name : ''}" />
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">ชื่อย่อบนปุ่ม (Chip)</label>
+                <input type="text" class="form-input" id="partShortInput" required placeholder="เช่น Akra Carbon" value="${editingPart ? editingPart.shortName : ''}" />
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">สเปก / ขนาดที่รองรับ</label>
+                <div class="spec-check-group" id="specCheckGroup">
+                  ${catMeta.specs.map(sp => `
+                    <button type="button" class="spec-check-btn ${selectedSpecs.includes(sp) ? 'active' : ''}" data-spec="${sp}">${sp}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">คำอธิบายวัสดุ / รูปทรงสำหรับ AI</label>
+                <textarea class="form-textarea" id="partAiDescInput" rows="2" placeholder="เช่น Matte carbon fiber exhaust with titanium tip">${editingPart ? editingPart.aiDesc : ''}</textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="applyImmediatelyCheck" checked />
+                <span>เลือกอะไหล่นี้ลงบนหน้าหลักทันทีหลังบันทึก</span>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary-full">${editingPart ? '💾 บันทึกการแก้ไข' : '➕ บันทึกอะไหล่ใหม่'}</button>
+                ${editingPart ? '<button type="button" class="btn-secondary" id="cancelEditPartBtn">ยกเลิก</button>' : ''}
+              </div>
+            </form>
+
+            <!-- Right Searchable Grid -->
+            <div class="admin-list-col">
+              <input type="search" class="admin-search" id="adminSearchInput" placeholder="🔍 ค้นหาอะไหล่ในหมวด ${catMeta.th}..." value="${adminSearch}" />
+              <div class="admin-items-grid" id="adminItemsGrid"></div>
+            </div>
+          </div>
+        `;
+
+        // Dropzones
+        setupDropzone('frontDropzone', 'frontFileInput', 'frontPreview', 640, 0.84, (data) => { pendingFrontData = data; });
+        setupDropzone('backDropzone', 'backFileInput', 'backPreview', 560, 0.82, (data) => { pendingBackData = data; });
+
+        // Spec toggle buttons
+        body.querySelectorAll('.spec-check-btn').forEach(btn => {
+          btn.addEventListener('click', () => btn.classList.toggle('active'));
+        });
+
+        // Cancel edit
+        const cancelBtn = document.getElementById('cancelEditPartBtn');
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', () => {
+            editingPartId = null;
+            pendingFrontData = '';
+            pendingBackData = '';
+            renderAdminPartsView();
+          });
+        }
+
+        // Form submit
+        document.getElementById('partAdminForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cat = document.getElementById('partCatSelect').value;
+          const name = document.getElementById('partNameInput').value.trim();
+          const shortName = document.getElementById('partShortInput').value.trim();
+          const price = Number(document.getElementById('partPriceInput').value) || 0;
+          const aiDesc = document.getElementById('partAiDescInput').value.trim() || name;
+          const urlVal = document.getElementById('frontUrlInput').value.trim();
+          const specs = Array.from(body.querySelectorAll('.spec-check-btn.active')).map(b => b.dataset.spec);
+          if (!specs.length) specs.push(CATEGORIES[cat].specs[0]);
+
+          const finalImage = pendingFrontData || urlVal || (editingPart ? editingPart.image : makeFallbackSvg(shortName, CATEGORIES[cat].code));
+          const finalBack = pendingBackData || (editingPart ? editingPart.backImage : '');
+
+          let savedId = editingPartId;
+          if (editingPart) {
+            Object.assign(editingPart, { name, shortName, price, specs, aiDesc, image: finalImage, backImage: finalBack });
+          } else {
+            savedId = `${cat}-custom-${Date.now()}`;
+            cmsData.parts[cat].push({
+              id: savedId,
+              category: cat,
+              name,
+              shortName,
+              price,
+              specs,
+              aiDesc,
+              image: finalImage,
+              backImage: finalBack,
+              isCustom: true
+            });
+          }
+
+          saveCmsData();
+
+          if (document.getElementById('applyImmediatelyCheck').checked) {
+            draftBuild[cat].id = savedId;
+            draftBuild[cat].spec = specs[0];
+            draftBuild[cat].finish = 'original';
+          }
+
+          editingPartId = null;
+          pendingFrontData = '';
+          pendingBackData = '';
+          adminTab = cat;
+          renderAll();
+          renderAdminTabsAndBody();
+          showToast(`บันทึก "${shortName}" เรียบร้อยแล้ว`);
+        });
+
+        // Search
+        document.getElementById('adminSearchInput').addEventListener('input', (e) => {
+          adminSearch = e.target.value;
+          renderAdminPartsGrid();
+        });
+
+        renderAdminPartsGrid();
+      }
+
+      function setupDropzone(zoneId, inputId, previewId, maxDim, quality, onDone) {
+        const zone = document.getElementById(zoneId);
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+
+        const handleFile = async (file) => {
+          if (!file || !file.type.startsWith('image/')) return;
+          const dataUrl = await compressImageFile(file, maxDim, quality);
+          preview.src = dataUrl;
+          preview.classList.add('show');
+          onDone(dataUrl);
+        };
+
+        zone.addEventListener('click', () => input.click());
+        input.addEventListener('change', () => handleFile(input.files[0]));
+        zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('dragover');
+          handleFile(e.dataTransfer.files[0]);
+        });
+      }
+
+      function renderAdminPartsGrid() {
+        const grid = document.getElementById('adminItemsGrid');
+        const list = cmsData.parts[adminTab].filter(p =>
+          !adminSearch ||
+          p.name.toLowerCase().includes(adminSearch.toLowerCase()) ||
+          p.shortName.toLowerCase().includes(adminSearch.toLowerCase())
+        );
+
+        grid.innerHTML = '';
+        list.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'admin-item-card';
+          card.innerHTML = `
+            <div class="admin-item-head">
+              <img class="admin-item-img" src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${makeFallbackSvg(p.shortName, adminTab)}'" />
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:3px;">
+                  <span class="status-tag ${p.isCustom ? 'custom' : ''}">${p.isCustom ? 'เพิ่มเอง (Custom)' : 'อะไหล่ตั้งต้น'}</span>
+                  ${p.backImage ? '<span class="status-tag" style="background:var(--green-bg);color:var(--green-text);">+ รูปด้านหลัง</span>' : ''}
+                </div>
+                <div style="font-size:13px;font-weight:700;line-height:1.25;">${p.name}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:2px;" class="tabular">${formatBaht(p.price)}</div>
+              </div>
+            </div>
+            <div class="admin-item-actions">
+              <button class="btn-xs primary" data-act="try">ลองติดตั้ง</button>
+              <button class="btn-xs" data-act="edit">แก้ไข</button>
+              <button class="btn-xs danger" data-act="del">${deleteConfirmMap[p.id] ? 'ยืนยันลบ?' : 'ลบ'}</button>
+            </div>
+          `;
+
+          card.querySelector('[data-act="try"]').addEventListener('click', () => {
+            draftBuild[adminTab].id = p.id;
+            draftBuild[adminTab].spec = p.specs[0] || '';
+            draftBuild[adminTab].finish = 'original';
+            closeAdminModal();
+            renderAll();
+            showToast(`เลือก "${p.shortName}" แล้ว กดลองติดตั้งบนรถได้เลย`);
+          });
+
+          card.querySelector('[data-act="edit"]').addEventListener('click', () => {
+            editingPartId = p.id;
+            pendingFrontData = '';
+            pendingBackData = '';
+            renderAdminPartsView();
+          });
+
+          card.querySelector('[data-act="del"]').addEventListener('click', () => {
+            if (cmsData.parts[adminTab].length <= 1) {
+              showToast('ไม่สามารถลบได้ ต้องเหลืออะไหล่อย่างน้อย 1 รายการในหมวด');
+              return;
+            }
+            if (!deleteConfirmMap[p.id]) {
+              deleteConfirmMap[p.id] = true;
+              renderAdminPartsGrid();
+              setTimeout(() => { delete deleteConfirmMap[p.id]; renderAdminPartsGrid(); }, 3500);
+              return;
+            }
+            cmsData.parts[adminTab] = cmsData.parts[adminTab].filter(item => item.id !== p.id);
+            delete deleteConfirmMap[p.id];
+            if (draftBuild[adminTab].id === p.id) draftBuild[adminTab].id = cmsData.parts[adminTab][0].id;
+            if (appliedBuild[adminTab].id === p.id) appliedBuild[adminTab].id = cmsData.parts[adminTab][0].id;
+            saveCmsData();
+            renderAll();
+            renderAdminTabsAndBody();
+            showToast(`ลบ "${p.shortName}" เรียบร้อยแล้ว`);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderAdminBikesView() {
+        const body = document.getElementById('adminBody');
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <div style="font-size:13.5px;color:var(--text-muted);">จัดการรูปรถจักรยานยนต์ต้นแบบสำหรับแต่ละ Build (บีบอัดอัตโนมัติไม่เกิน 900px)</div>
+            <button class="btn-admin" id="btnAddNewBikeBuild">+ เพิ่มรูปรถต้นแบบใหม่</button>
+          </div>
+          <div class="bikes-admin-grid" id="bikesAdminGrid"></div>
+        `;
+
+        document.getElementById('btnAddNewBikeBuild').addEventListener('click', () => {
+          const nextNum = String(cmsData.builds.length + 1).padStart(2, '0');
+          cmsData.builds.push({
+            id: `build-custom-${Date.now()}`,
+            code: `BUILD ${nextNum}`,
+            title: `Custom Build ${nextNum}`,
+            desc: 'โปรเจกต์แต่งรถที่สร้างขึ้นใหม่จากระบบหลังบ้าน Admin Studio',
+            classicImg: makeFallbackSvg(`BUILD ${nextNum}`, 'CLASSIC / CAFE'),
+            sportImg: makeFallbackSvg(`BUILD ${nextNum}`, 'SPORT / NAKED'),
+            defaultParts: cloneObj(cmsData.builds[0].defaultParts),
+            isCustom: true
+          });
+          saveCmsData();
+          renderAll();
+          renderAdminTabsAndBody();
+          showToast(`เพิ่ม BUILD ${nextNum} เรียบร้อยแล้ว`);
+        });
+
+        const grid = document.getElementById('bikesAdminGrid');
+        cmsData.builds.forEach((b, idx) => {
+          const card = document.createElement('div');
+          card.className = 'bike-admin-card';
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-subtle);">${b.code}</div>
+                <div style="font-size:14px;font-weight:800;">${b.title}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-xs primary" data-act="use">ใช้งาน Build นี้</button>
+                ${b.isCustom ? '<button class="btn-xs danger" data-act="del">ลบ</button>' : ''}
+              </div>
+            </div>
+            <div class="bike-pair-row">
+              <div class="bike-slot">
+                <span style="font-size:11px;font-weight:700;">คลาสสิก / คาเฟ่</span>
+                <img class="bike-slot-img" src="${b.classicImg}" alt="Classic" onerror="this.onerror=null;this.src='${makeFallbackSvg(b.code, 'CLASSIC')}'" />
+                <button class="btn-xs" data-upload="classic">📷 เปลี่ยนรูป</button>
+                <input type="file" accept="image/*" hidden data-file="classic" />
+              </div>
+              <div class="bike-slot">
+                <span style="font-size:11px;font-weight:700;">สปอร์ต / เนคเก็ต</span>
+                <img class="bike-slot-img" src="${b.sportImg}" alt="Sport" onerror="this.onerror=null;this.src='${makeFallbackSvg(b.code, 'SPORT')}'" />
+                <button class="btn-xs" data-upload="sport">📷 เปลี่ยนรูป</button>
+                <input type="file" accept="image/*" hidden data-file="sport" />
+              </div>
+            </div>
+          `;
+
+          card.querySelector('[data-act="use"]').addEventListener('click', () => {
+            selectBuild(idx);
+            closeAdminModal();
+            showToast(`สลับไปยัง ${b.code} แล้ว`);
+          });
+
+          const delBtn = card.querySelector('[data-act="del"]');
+          if (delBtn) {
+            delBtn.addEventListener('click', () => {
+              cmsData.builds.splice(idx, 1);
+              if (currentBuildIdx >= cmsData.builds.length) currentBuildIdx = 0;
+              saveCmsData();
+              selectBuild(currentBuildIdx);
+              renderAdminTabsAndBody();
+              showToast(`ลบ ${b.code} เรียบร้อยแล้ว`);
+            });
+          }
+
+          ['classic', 'sport'].forEach(st => {
+            const btn = card.querySelector(`[data-upload="${st}"]`);
+            const inp = card.querySelector(`[data-file="${st}"]`);
+            btn.addEventListener('click', () => inp.click());
+            inp.addEventListener('change', async () => {
+              if (!inp.files[0]) return;
+              const dataUrl = await compressImageFile(inp.files[0], 900, 0.85);
+              if (st === 'classic') b.classicImg = dataUrl;
+              else b.sportImg = dataUrl;
+              saveCmsData();
+              renderAll();
+              renderAdminBikesView();
+              showToast(`อัปเดตรูปรถ ${b.code} (${st}) แล้ว`);
+            });
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      /* ======================================================================
+         10. EVENT LISTENERS & INITIALIZATION
+         ====================================================================== */
+      function bindGlobalEvents() {
+        // Top Nav
+        document.getElementById('brandHomeBtn').addEventListener('click', () => selectBuild(0));
+        document.querySelectorAll('.nav-link').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const nav = btn.dataset.nav;
+            if (nav === 'new') selectBuild(0);
+            else if (nav === 'archive') selectBuild(cmsData.builds.length - 1);
+            else if (nav === 'sport') { currentStyle = 'sport'; currentAngle = 0; renderAll(); }
+            else if (nav === 'classic') { currentStyle = 'classic'; currentAngle = 0; renderAll(); }
+          });
+        });
+
+        // Style Toggle
+        document.getElementById('btnStyleSport').addEventListener('click', () => {
+          stopAutoSpin(); currentStyle = 'sport'; currentAngle = 0; renderAll();
+        });
+        document.getElementById('btnStyleClassic').addEventListener('click', () => {
+          stopAutoSpin(); currentStyle = 'classic'; currentAngle = 0; renderAll();
+        });
+
+        // Carousel Arrows & Keyboard
+        document.getElementById('prevBuildBtn').addEventListener('click', () => selectBuild(currentBuildIdx - 1));
+        document.getElementById('nextBuildBtn').addEventListener('click', () => selectBuild(currentBuildIdx + 1));
+        window.addEventListener('keydown', (e) => {
+          if (document.getElementById('adminModalBackdrop').classList.contains('open')) return;
+          if (e.key === 'ArrowLeft') selectBuild(currentBuildIdx - 1);
+          if (e.key === 'ArrowRight') selectBuild(currentBuildIdx + 1);
+        });
+
+        // Hotspots hover & click
+        ['exhaust', 'cockpit', 'wheels'].forEach(cat => {
+          const hs = document.getElementById(`hs-${cat}`);
+          hs.addEventListener('mouseenter', () => {
+            const c = document.getElementById(`card-${cat}`);
+            if (c) c.classList.add('highlighted');
+          });
+          hs.addEventListener('mouseleave', () => {
+            const c = document.getElementById(`card-${cat}`);
+            if (c) c.classList.remove('highlighted');
+          });
+          hs.addEventListener('click', () => {
+            const c = document.getElementById(`card-${cat}`);
+            if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+
+        // AI Try-On Triggers
+        document.getElementById('stageModeBadge').addEventListener('click', () => {
+          if (getChangedCount() > 0) runVirtualFitment(false);
+        });
+        document.getElementById('pendingBanner').addEventListener('click', () => runVirtualFitment(false));
+        document.getElementById('btnTryOnMain').addEventListener('click', () => {
+          runVirtualFitment(getChangedCount() === 0);
+        });
+
+        // Reset Build
+        document.getElementById('btnResetBuild').addEventListener('click', () => {
+          const def = getCurrentBuild().defaultParts;
+          draftBuild = cloneObj(def);
+          appliedBuild = cloneObj(def);
+          currentAngle = 0;
+          renderAll();
+          showToast('รีเซ็ตอะไหล่กลับเป็นค่าเริ่มต้นของ Build นี้แล้ว');
+        });
+
+        // 360° Turntable Controls
+        document.getElementById('btnMode4').addEventListener('click', () => {
+          stopAutoSpin(); angleMode = 4;
+          if (![0, 90, 180, 270].includes(currentAngle)) currentAngle = 0;
+          renderStageImageAndDock();
+        });
+        document.getElementById('btnMode8').addEventListener('click', () => {
+          stopAutoSpin(); angleMode = 8; renderStageImageAndDock();
+        });
+        document.getElementById('btnGen360').addEventListener('click', generate360Turntable);
+        document.getElementById('btnStepLeft').addEventListener('click', () => { stopAutoSpin(); stepAngle(-1); });
+        document.getElementById('btnStepRight').addEventListener('click', () => { stopAutoSpin(); stepAngle(1); });
+        document.getElementById('btnAutoSpin').addEventListener('click', () => {
+          if (spinTimer) stopAutoSpin(); else startAutoSpin();
+        });
+
+        // Bundle & Bag
+        document.getElementById('btnAddBundle').addEventListener('click', addFullBundleToBag);
+        document.getElementById('openBagBtn').addEventListener('click', openBagDrawer);
+        document.getElementById('closeBagBtn').addEventListener('click', closeBagDrawer);
+        document.getElementById('bagBackdrop').addEventListener('click', closeBagDrawer);
+        document.getElementById('btnCheckout').addEventListener('click', handleDemoCheckout);
+
+        // Admin Modal
+        document.getElementById('openAdminBtn').addEventListener('click', () => openAdminModal('exhaust'));
+        document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+        document.getElementById('adminModalBackdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'adminModalBackdrop') closeAdminModal();
+        });
+
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            adminTab = tab.dataset.tab;
+            editingPartId = null;
+            pendingFrontData = '';
+            pendingBackData = '';
+            renderAdminTabsAndBody();
+          });
+        });
+
+        // Export / Import / Reset CMS
+        document.getElementById('btnExportJson').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'atelier-moto-cms-backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('ดาวน์โหลดไฟล์สำรองข้อมูล JSON แล้ว');
+        });
+
+        document.getElementById('btnImportJson').addEventListener('click', () => {
+          document.getElementById('importJsonFile').click();
+        });
+
+        document.getElementById('importJsonFile').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed.parts || !parsed.builds) throw new Error('Invalid format');
+              cmsData = parsed;
+              saveCmsData();
+              selectBuild(0);
+              renderAdminTabsAndBody();
+              showToast('นำเข้าข้อมูล JSON สำเร็จแล้ว');
+            } catch (err) {
+              showToast('ไฟล์ JSON ไม่ถูกต้อง');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btnResetCms').addEventListener('click', () => {
+          const btn = document.getElementById('btnResetCms');
+          if (!resetConfirmArmed) {
+            resetConfirmArmed = true;
+            btn.textContent = '⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต';
+            clearTimeout(resetConfirmTimer);
+            resetConfirmTimer = setTimeout(() => {
+              resetConfirmArmed = false;
+              btn.textContent = '↺ รีเซ็ตเริ่มต้น';
+            }, 4000);
+            return;
+          }
+          resetConfirmArmed = false;
+          clearTimeout(resetConfirmTimer);
+          btn.textContent = '↺ รีเซ็ตเริ่มต้น';
+          cmsData = getDefaultSeedData();
+          saveCmsData();
+          selectBuild(0);
+          renderAdminTabsAndBody();
+          showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อยแล้ว');
+        });
+
+        setupPointerDrag();
+      }
+
+      // Boot Application
+      window.addEventListener('DOMContentLoaded', () => {
+        bindGlobalEvents();
+        selectBuild(0);
+      });
+    })();
+  </script>
+</body>
+</html>
